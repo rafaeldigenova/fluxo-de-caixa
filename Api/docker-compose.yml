@@ -1,0 +1,41 @@
+services:
+ # SQL Server Database
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql-server
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Password123
+      - MSSQL_PID=Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    restart: unless-stopped
+
+  # RabbitMQ Message Broker
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq_broker
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    ports:
+      - "5672:5672"   # RabbitMQ App port
+      - "15672:15672" # Management Web UI port
+
+  #.NET Application
+  api.presentation:
+    image: ${DOCKER_REGISTRY-}apipresentation
+    build:
+      context: .
+      dockerfile: API.Presentation/Dockerfile
+  consumer.consolidateBalance:
+    image: ${DOCKER_REGISTRY-}consumerconsolidatebalance
+    build:
+      context: .
+      dockerfile: Consumer.ConsolidateBalance/Dockerfile
+
+volumes:
+  mssql-data:  
+  mssql-data-reporting:

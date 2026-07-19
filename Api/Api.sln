@@ -11,6 +11,16 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "API.Infrastructure", "API.I
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "API.Application", "API.Application\API.Application.csproj", "{76A43134-428D-4978-9351-7258846EF8F0}"
 EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{81DDED9D-158B-E303-5F62-77A2896D2A5A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aspire.AppHost", "Aspire.AppHost\Aspire.AppHost.csproj", "{4FF8C403-DFC0-4C50-8F37-FBFDE1A8334F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aspire.ServiceDefaults", "Aspire.ServiceDefaults\Aspire.ServiceDefaults.csproj", "{90640AB5-B40F-EB9A-9160-59682C5D022E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Consumer.ConsolidateBalance", "Consumer.ConsolidateBalance\Consumer.ConsolidateBalance.csproj", "{51496220-57EB-4336-AA06-5ADFD2D8B86B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csproj", "{7E8D43FA-E8CB-4CAB-9CD4-806F04BBDEE5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +43,26 @@ Global
 		{76A43134-428D-4978-9351-7258846EF8F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{76A43134-428D-4978-9351-7258846EF8F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{76A43134-428D-4978-9351-7258846EF8F0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4FF8C403-DFC0-4C50-8F37-FBFDE1A8334F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4FF8C403-DFC0-4C50-8F37-FBFDE1A8334F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4FF8C403-DFC0-4C50-8F37-FBFDE1A8334F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4FF8C403-DFC0-4C50-8F37-FBFDE1A8334F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{90640AB5-B40F-EB9A-9160-59682C5D022E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90640AB5-B40F-EB9A-9160-59682C5D022E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90640AB5-B40F-EB9A-9160-59682C5D022E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90640AB5-B40F-EB9A-9160-59682C5D022E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51496220-57EB-4336-AA06-5ADFD2D8B86B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51496220-57EB-4336-AA06-5ADFD2D8B86B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51496220-57EB-4336-AA06-5ADFD2D8B86B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51496220-57EB-4336-AA06-5ADFD2D8B86B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7E8D43FA-E8CB-4CAB-9CD4-806F04BBDEE5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7E8D43FA-E8CB-4CAB-9CD4-806F04BBDEE5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7E8D43FA-E8CB-4CAB-9CD4-806F04BBDEE5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7E8D43FA-E8CB-4CAB-9CD4-806F04BBDEE5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

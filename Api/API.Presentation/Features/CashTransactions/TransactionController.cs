@@ -53,10 +53,17 @@ namespace API.Presentation.Features.CashTransactions
         public async Task<ActionResult> AddCashTransaction([FromBody] CreateCashTransactionRequest request)
         {
             if (Enum.TryParse(request.Type, out CashTransactionType transactionType)) {
+
                 var cashTransactionId = await _mediator.Send(new CreateCashTransactionCommand { Type = transactionType, Value = request.Value });
+
+                if (cashTransactionId == Guid.Empty)
+                {
+                    return BadRequest("Error creating cash transaction");
+                }
                 
                 return Ok(cashTransactionId);
-            } else
+            } 
+            else
             {
                 return BadRequest("Error parsing transaction type");
             }

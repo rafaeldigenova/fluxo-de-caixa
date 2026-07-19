@@ -1,16 +1,19 @@
-﻿using API.Domain.Enums;
+﻿using API.Domain.Common;
+using API.Domain.Enums;
+using API.Domain.Events;
 
 namespace API.Domain.Entities
 {
-    public class CashTransaction : BaseEntity
+    public class CashTransaction : BaseAuditableEntity
     {
         public CashTransactionType Type { get; set; }
-        public decimal Value { get; set; }
+        public decimal Amount { get; set; }
 
-        public CashTransaction(CashTransactionType type, decimal value)
+        public static CashTransaction Create(CashTransactionType type, decimal amount)
         {
-            Type = type;
-            Value = value;
+            var cashTransaction = new CashTransaction { Type = type, Amount = amount, Created = DateTimeOffset.UtcNow};
+            cashTransaction.AddDomainEvent(new CashTransactionCreatedDomainEvent(cashTransaction));
+            return cashTransaction;
         }
     }
 }

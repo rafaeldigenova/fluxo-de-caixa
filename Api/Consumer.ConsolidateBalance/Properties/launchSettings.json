@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Consumer.ConsolidateBalance": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

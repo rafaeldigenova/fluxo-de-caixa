@@ -31,7 +31,7 @@ namespace API.Infrastructure.Repositories
         {
             var totalCount = await _context.CashTransactions.CountAsync(cancelationToken);
             var items = await _context.CashTransactions
-                            .OrderByDescending(ct => ct.CreatedAt)
+                            .OrderByDescending(ct => ct.Created)
                             .Skip((page - 1) * pageSize)
                             .Take(pageSize)
                             .ToListAsync(cancelationToken);

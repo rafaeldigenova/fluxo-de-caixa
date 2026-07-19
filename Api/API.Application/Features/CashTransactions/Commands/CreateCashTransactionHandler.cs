@@ -15,7 +15,7 @@ namespace API.Application.Features.CashTransactions.Commands
 
         public async Task<Guid> Handle(CreateCashTransactionCommand request, CancellationToken cancellationToken)
         {
-            var cashTransaction = new CashTransaction(request.Type, request.Value);
+            var cashTransaction = CashTransaction.Create(request.Type, request.Value);
             await _repository.AddCashTransaction(cashTransaction, cancellationToken);
             return cashTransaction.Id;
         }
