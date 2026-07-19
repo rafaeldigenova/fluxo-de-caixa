@@ -1,0 +1,11 @@
+2026-07-19 09:33:42.356 -03:00 [INF] [ThreadId:1] NBomber 6.5.0 started a new session: 2026-07-19_12-33-42_e92565e1
+2026-07-19 09:33:42.409 -03:00 [INF] [ThreadId:1] NBomber started as single node
+2026-07-19 09:33:42.413 -03:00 [INF] [ThreadId:1] License validation....
+2026-07-19 09:33:42.414 -03:00 [WRN] [ThreadId:1] THIS VERSION IS FREE ONLY FOR PERSONAL USE. You can't use it for an organization.
+2026-07-19 09:33:42.454 -03:00 [INF] [ThreadId:1] Reports folder: C:\Rafael\Projetos\C#\fluxo-de-caixa\Api\LoadTesting\bin\Release\net9.0\reports\2026-07-19_12-33-42_e92565e1
+2026-07-19 09:33:42.454 -03:00 [INF] [ThreadId:1] Plugins: no plugins were loaded
+2026-07-19 09:33:42.455 -03:00 [INF] [ThreadId:1] Reporting sinks: no reporting sinks were loaded
+2026-07-19 09:33:42.455 -03:00 [INF] [ThreadId:1] Starting init...
+2026-07-19 09:33:42.464 -03:00 [INF] [ThreadId:1] Target scenarios: post_cash_transaction_load_test
+2026-07-19 09:33:42.467 -03:00 [INF] [ThreadId:1] Init finished
+2026-07-19 09:33:42.504 -03:00 [INF] [ThreadId:1] Starting bombing...

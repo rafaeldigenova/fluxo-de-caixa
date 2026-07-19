@@ -1,11 +1,10 @@
-﻿using API.Domain.Interfaces.Repositories;
-using API.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Outbox.Processor.Persistence;
 using System.Threading;
 
-namespace API.Infrastructure.Messaging
+namespace Outbox.Processor.Messaging
 {
     public class OutboxProcessor : BackgroundService
     {
@@ -27,7 +26,6 @@ namespace API.Infrastructure.Messaging
                 var outboxMessages = await context.OutboxMessages
                         .Where(m => m.ProcessedAtUtc == null)
                         .OrderBy(m => m.CreatedAtUtc)
-                        .Take(20)
                         .ToListAsync(stoppingToken);
 
                 foreach (var message in outboxMessages)

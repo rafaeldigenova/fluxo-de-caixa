@@ -2,7 +2,7 @@
 using RabbitMQ.Client;
 using System.Text;
 
-namespace API.Infrastructure.Messaging
+namespace Outbox.Processor.Messaging
 {
     public class RabbitMqPublisher : IRabbitMqPublisher, IAsyncDisposable
     {

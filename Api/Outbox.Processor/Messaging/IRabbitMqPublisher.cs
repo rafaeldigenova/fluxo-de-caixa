@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace API.Infrastructure.Messaging
+namespace Outbox.Processor.Messaging
 {
     public interface IRabbitMqPublisher
     {
