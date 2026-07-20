@@ -1,5 +1,5 @@
 services:
- # SQL Server Database
+  ## DATABASE ##
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: mssql-server
@@ -18,8 +18,10 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
+    networks:
+      - monitoring
 
-  # RabbitMQ Message Broker
+  ## MESSAGING ##
   rabbitmq:
     image: rabbitmq:3-management
     container_name: rabbitmq_broker
@@ -36,9 +38,14 @@ services:
       timeout: 5s
       retries: 10
       start_period: 20s
+    networks:
+      - monitoring
 
+  ## API GATEWAY ##
   api.gateway:
-    image: nginx:1.27-alpine
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
     container_name: api_gateway
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
@@ -48,8 +55,10 @@ services:
       - api.presentation
       - consumer.consolidateBalance
     restart: unless-stopped
+    networks:
+      - monitoring
 
-  #.NET Application
+  ## .NET APPLICATIONS ##
   api.presentation:
     image: ${DOCKER_REGISTRY-}apipresentation
     build:
@@ -58,7 +67,7 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:8080
-      - ConnectionStrings__orderDb=Server=sqlserver;Database=OrderConsolidation;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True
+      - ConnectionStrings__orderDb=Server=sqlserver;Database=OrderConsolidation;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True;Max Pool Size=200
     expose:
       - "8080"
     depends_on:
@@ -78,8 +87,9 @@ services:
       restart_policy:
         condition: on-failure
         max_attempts: 3
+    networks:
+      - monitoring
 
-  # OutboxProcessor
   outbox.processor:
     image: ${DOCKER_REGISTRY-}outboxprocessor
     build:
@@ -87,15 +97,16 @@ services:
         dockerfile: Outbox.Processor/Dockerfile
     environment:
       - DOTNET_ENVIRONMENT=Development
-      - ConnectionStrings__orderDb=Server=sqlserver;Database=OrderConsolidation;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True
+      - ConnectionStrings__orderDb=Server=sqlserver;Database=OrderConsolidation;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True;Max Pool Size=200
       - ConnectionStrings__rabbitmq=amqp://guest:guest@rabbitmq:5672
     depends_on:
       sqlserver:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
-
-  # Consumer
+    networks:
+      - monitoring
+      
   consumer.consolidateBalance:
     image: ${DOCKER_REGISTRY-}consumerconsolidatebalance
     build:
@@ -103,7 +114,7 @@ services:
       dockerfile: Consumer.ConsolidateBalance/Dockerfile
     environment:
       - DOTNET_ENVIRONMENT=Development
-      - ConnectionStrings__orderDb=Server=sqlserver;Database=OrderConsolidation;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True
+      - ConnectionStrings__orderDb=Server=sqlserver;Database=OrderConsolidation;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True;Max Pool Size=200
       - ConnectionStrings__rabbitmq=amqp://guest:guest@rabbitmq:5672
     depends_on:
       sqlserver:
@@ -122,8 +133,54 @@ services:
       restart_policy:
         condition: on-failure
         max_attempts: 3
+    networks:
+      - monitoring
 
+
+  ## OBSERVABILITY ##
+  sql_exporter:
+    image: burningalchemist/sql_exporter:latest
+    container_name: sql_exporter
+    ports:
+      - "9399:9399"
+    volumes:
+      - ./sql_exporter.yml:/config/sql_exporter.yml
+    command: ["-config.file=/config/sql_exporter.yml"]
+    depends_on:
+      - sqlserver
+    networks:
+      - monitoring
+    restart: always
+     
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - monitoring
+    depends_on:
+      - api.gateway
+      - sql_exporter
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-storage:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - monitoring
+    depends_on:
+      - api.gateway
 
 volumes:
   mssql-data:  
-  mssql-data-reporting:
+  grafana-storage:
+  
+networks:
+  monitoring:
+    driver: bridge

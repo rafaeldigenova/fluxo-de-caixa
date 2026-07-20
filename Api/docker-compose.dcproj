@@ -7,11 +7,15 @@
     <ProjectGuid>81dded9d-158b-e303-5f62-77a2896d2a5a</ProjectGuid>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="nginxs\**" />
     <None Remove="ngnix\**" />
   </ItemGroup>
   <ItemGroup>
     <None Include="docker-compose.yml" />
     <None Include=".dockerignore" />
-    <None Include="nginx.conf" />
+    <None Include="nginx\Dockerfile" />
+    <None Include="nginx\nginx.conf" />
+    <None Include="sql_exporter.yml" />
+    <None Include="prometheus.yml" />
   </ItemGroup>
 </Project>

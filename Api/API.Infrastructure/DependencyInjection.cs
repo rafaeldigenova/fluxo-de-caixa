@@ -26,7 +26,8 @@ namespace API.Infrastructure
                 options.AddInterceptors(
                     sp.GetRequiredService<DispatchDomainEventsInterceptor>(),
                     sp.GetRequiredService<AuditableEntityInterceptor>());
-                options.UseSqlServer(connectionString);
+                options.UseSqlServer(connectionString, opts =>
+                    opts.CommandTimeout(300));
             });
 
             return services;

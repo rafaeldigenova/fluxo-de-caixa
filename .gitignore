@@ -78,6 +78,8 @@ nunit-*.xml
 # Dependencies
 /node_modules/
 
+Api/LoadTesting/reports/
+
 # IDEs and Editors
 .idea/
 .project

@@ -1,3 +1,4 @@
+using Prometheus;
 using API.Infrastructure;
 using API.Application;
 using API.Infrastructure.Persistence;
@@ -31,6 +32,10 @@ using (var scope = app.Services.CreateScope())
     // Applies any pending migrations and creates the database if it doesn't exist
     db.Database.Migrate();
 }
+
+app.UseHttpMetrics();
+
+app.MapMetrics();
 
 app.UseHttpsRedirection();
 

@@ -78,6 +78,19 @@ namespace API.Infrastructure.Persistence.Migrations
 
                     b.ToTable("CashTransactions");
                 });
+
+            modelBuilder.Entity("API.Domain.Entities.DailyConsolidate", b =>
+                {
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Date");
+
+                    b.ToTable("DailyConsolidates");
+                });
 #pragma warning restore 612, 618
         }
     }
