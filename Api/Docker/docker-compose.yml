@@ -63,7 +63,7 @@ services:
     image: ${DOCKER_REGISTRY-}apipresentation
     build:
       context: .
-      dockerfile: API.Presentation/Dockerfile
+      dockerfile: ../API.Presentation/Dockerfile
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_URLS=http://+:8080
@@ -94,11 +94,7 @@ services:
     image: ${DOCKER_REGISTRY-}outboxprocessor
     build:
         context: .
-        dockerfile: Outbox.Processor/Dockerfile
-    environment:
-      - DOTNET_ENVIRONMENT=Development
-      - ConnectionStrings__orderDb=Server=sqlserver;Database=OrderConsolidation;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True;Max Pool Size=200
-      - ConnectionStrings__rabbitmq=amqp://guest:guest@rabbitmq:5672
+        dockerfile: ../Outbox.Processor/Dockerfile
     depends_on:
       sqlserver:
         condition: service_healthy
@@ -111,11 +107,7 @@ services:
     image: ${DOCKER_REGISTRY-}consumerconsolidatebalance
     build:
       context: .
-      dockerfile: Consumer.ConsolidateBalance/Dockerfile
-    environment:
-      - DOTNET_ENVIRONMENT=Development
-      - ConnectionStrings__orderDb=Server=sqlserver;Database=OrderConsolidation;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True;Max Pool Size=200
-      - ConnectionStrings__rabbitmq=amqp://guest:guest@rabbitmq:5672
+      dockerfile: ../Consumer.ConsolidateBalance/Dockerfile
     depends_on:
       sqlserver:
         condition: service_healthy
@@ -147,7 +139,8 @@ services:
       - ./sql_exporter.yml:/config/sql_exporter.yml
     command: ["-config.file=/config/sql_exporter.yml"]
     depends_on:
-      - sqlserver
+      sqlserver:
+        condition: service_healthy
     networks:
       - monitoring
     restart: always

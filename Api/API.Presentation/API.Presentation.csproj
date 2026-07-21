@@ -27,7 +27,6 @@
     <ProjectReference Include="..\API.Application\API.Application.csproj" />
     <ProjectReference Include="..\API.Domain\API.Domain.csproj" />
     <ProjectReference Include="..\API.Infrastructure\API.Infrastructure.csproj" />
-    <ProjectReference Include="..\Aspire.ServiceDefaults\Aspire.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>

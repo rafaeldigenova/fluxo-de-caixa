@@ -1,12 +1,11 @@
 using Prometheus;
 using API.Infrastructure;
-using API.Application;
 using API.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.AddServiceDefaults();
+builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
 
 builder.Services.AddControllers();
 
@@ -17,8 +16,6 @@ builder.Services
     .AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
-
-app.MapDefaultEndpoints();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
