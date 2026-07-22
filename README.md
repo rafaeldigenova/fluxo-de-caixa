@@ -44,5 +44,5 @@ Como executar o projeto local:
 3. Uma vez que o docker termine a instalação, a partir da raiz do repo, executar: ``` cd LoadTest && dotnet run -c Release ``` para executar um teste de cargar e ver como o sistema performa local
 
 Próximos passos
-Adicionar autenticação e autorização
-Adicionar testes unitários e integrados
+- Adicionar autenticação e autorização
+- Adicionar testes unitários e integrados
