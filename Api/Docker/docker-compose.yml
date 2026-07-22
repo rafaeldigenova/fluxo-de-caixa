@@ -62,12 +62,8 @@ services:
   api.presentation:
     image: ${DOCKER_REGISTRY-}apipresentation
     build:
-      context: .
-      dockerfile: ../API.Presentation/Dockerfile
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - ASPNETCORE_URLS=http://+:8080
-      - ConnectionStrings__orderDb=Server=sqlserver;Database=OrderConsolidation;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True;Max Pool Size=200
+      context: ..
+      dockerfile: API.Presentation/Dockerfile
     expose:
       - "8080"
     depends_on:
@@ -93,8 +89,8 @@ services:
   outbox.processor:
     image: ${DOCKER_REGISTRY-}outboxprocessor
     build:
-        context: .
-        dockerfile: ../Outbox.Processor/Dockerfile
+        context: ..
+        dockerfile: Outbox.Processor/Dockerfile
     depends_on:
       sqlserver:
         condition: service_healthy
@@ -106,8 +102,8 @@ services:
   consumer.consolidateBalance:
     image: ${DOCKER_REGISTRY-}consumerconsolidatebalance
     build:
-      context: .
-      dockerfile: ../Consumer.ConsolidateBalance/Dockerfile
+      context: ..
+      dockerfile: Consumer.ConsolidateBalance/Dockerfile
     depends_on:
       sqlserver:
         condition: service_healthy

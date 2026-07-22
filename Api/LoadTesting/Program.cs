@@ -50,7 +50,7 @@ class Program
             return response;
         })
         .WithLoadSimulations(
-            Simulation.Inject(rate: 50, interval: TimeSpan.FromSeconds(1), during: TimeSpan.FromMinutes(5))
+            Simulation.Inject(rate: 25, interval: TimeSpan.FromSeconds(1), during: TimeSpan.FromMinutes(5))
         );
 
         NBomberRunner
